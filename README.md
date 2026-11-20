@@ -98,9 +98,17 @@ Coding follows the UCI variables table, quoted in full in Section 0.2 of the not
 - Randomness: `SEED = 5040` for the split, the folds, and all models.
 - Do not commit `data/`.
 
+## Milestone 3 (integrated workflow and model selection)
+
+`milestone3.ipynb` builds on Milestone 2: same data, target, seed and locked test set (re-created with the same call; its size and ID hash are recorded and the table is deleted, so nothing reads it). It adds an integrated `Pipeline`, a feature-lineage audit with a PCP information schedule, two labeled estimands (full features and a restricted pre-visit set), a tuned comparison of the logistic baseline, a regularized logistic regression and a random forest, a threshold chosen inside the folds, and Workflow Canvas v3. Hyperparameters are tuned on a 30% tuning slice of the development set; the tuned workflows are compared by 5-fold CV on the other 70%.
+
+Requirements and plan: [MILESTONE3_REQUIREMENTS.md](MILESTONE3_REQUIREMENTS.md). Runtime is roughly 15 to 25 minutes.
+
 ## Repository contents
 
 - `milestone2.ipynb`: executed Milestone 2 notebook (data audit, baseline, evaluation design, Workflow Canvas v2, feedback matrix).
+- `milestone3.ipynb`: executed Milestone 3 notebook (pipeline, candidate comparison, selection protocol, Workflow Canvas v3).
+- `MILESTONE3_REQUIREMENTS.md`: Milestone 3 requirements and feedback-response plan.
 - `MILESTONE2_REQUIREMENTS.md`: requirements checklist.
 - `requirements.txt`: package versions.
 - `README.md`: this file.
